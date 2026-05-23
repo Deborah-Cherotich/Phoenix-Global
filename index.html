@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="sw" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PHOENIX GLOBAL DELIVERIES LIMITED - Global logistics, freight, courier, warehousing. Track & place orders online.">
+    <title>PHOENIX GLOBAL DELIVERIES | Global Logistics & Freight</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #080f1e;
+            --navy-mid: #0d1a30;
+            --navy-light: #152240;
+            --gold: #d49b3b;
+            --gold-light: #e8b85f;
+            --gold-pale: #fff3d4;
+            --white: #ffffff;
+            --offwhite: #f4f2ee;
+            --gray: #8e9ab0;
+            --gray-light: #dce3ee;
+            --text: #1a2540;
+            --radius: 12px;
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --header-height: 80px;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+        body {
+            font-family: 'Barlow', 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--navy); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+        #preloader {
+            position: fixed; inset: 0; background: var(--navy); z-index: 99999;
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        #preloader .phoenix-icon { font-size: 60px; color: var(--gold); animation: pulse 1.2s ease-in-out infinite; }
+        #preloader p { color: var(--gray); margin-top: 18px; letter-spacing: 4px; font-size: 11px; text-transform: uppercase; font-weight: 500; }
+        @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.15);opacity:.7} }
+
+        .header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(8, 15, 30, 0.93); backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 155, 59, 0.2); height: var(--header-height);
+            transition: var(--transition);
+        }
+        .header.scrolled { background: rgba(8, 15, 30, 0.98); box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5); }
+        .header-inner {
+            max-width: 1300px; margin: 0 auto; padding: 0 30px; height: 100%;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            width: 48px; height: 48px; background: linear-gradient(135deg, #d49b3b, #f0a500);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.7rem; color: var(--navy); box-shadow: 0 0 24px rgba(212, 155, 59, 0.5);
+            transition: transform 0.3s;
+        }
+        .logo-area:hover .logo-icon { transform: rotate(-10deg) scale(1.05); }
+        .logo-text .company-name {
+            font-family: 'Bebas Neue', sans-serif; font-weight: 800; font-size: 1.35rem;
+            color: white; letter-spacing: 2px; line-height: 1;
+        }
+        .logo-text .company-sub {
+            font-size: 0.6rem; color: var(--gold-light); letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+        }
+        .nav-links { display: flex; list-style: none; gap: 4px; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: #cbd5e1; font-weight: 500; font-size: 0.82rem;
+            padding: 9px 15px; border-radius: 50px; transition: var(--transition);
+            letter-spacing: 0.6px; text-transform: uppercase;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--gold-light); background: rgba(212, 155, 59, 0.1); }
+        .nav-links a.cta-nav {
+            background: linear-gradient(135deg, #d49b3b, #f0a500); color: var(--navy) !important;
+            font-weight: 700; padding: 10px 22px; margin-left: 6px;
+        }
+        .nav-links a.cta-nav:hover { background: var(--gold-light); }
+        .lang-toggle {
+            display: flex; gap: 3px; background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 155, 59, 0.3); border-radius: 40px; padding: 3px;
+            cursor: pointer; margin-left: 12px;
+        }
+        .lang-option {
+            padding: 6px 14px; border-radius: 30px; font-size: 0.75rem; font-weight: 600;
+            color: #aaa; transition: var(--transition); border: none; background: none; cursor: pointer;
+            white-space: nowrap;
+        }
+        .lang-option.active-lang { background: var(--gold); color: var(--navy); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        /* Notification Bell */
+        .notif-bell {
+            position: relative; margin-left: 15px; cursor: pointer; color: white; font-size: 1.3rem;
+        }
+        .notif-bell .badge {
+            position: absolute; top: -8px; right: -10px; background: var(--gold);
+            color: var(--navy); border-radius: 50%; width: 20px; height: 20px;
+            font-size: 0.7rem; display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+        }
+        .notif-dropdown {
+            position: absolute; right: 0; top: 60px; width: 300px; background: var(--navy-light);
+            border: 1px solid var(--gold); border-radius: 8px; padding: 10px;
+            display: none; max-height: 300px; overflow-y: auto; z-index: 1500;
+        }
+        .notif-dropdown.show { display: block; }
+        .notif-item {
+            padding: 10px; border-bottom: 1px solid var(--navy-lighter); color: var(--gray); font-size: 0.9rem;
+        }
+        .notif-item:last-child { border-bottom: none; }
+        .notif-item strong { color: var(--gold-light); }
+
+        /* Hero */
+        #hero {
+            position: relative; min-height: 100vh; height: 100vh;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1580674285054-bed31e145f59?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+        }
+        .hero-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, rgba(8, 15, 30, 0.9) 30%, rgba(13, 26, 48, 0.5) 100%); }
+        .hero-grid-pattern {
+            position: absolute; inset: 0; z-index: 2;
+            background-image: linear-gradient(rgba(212, 155, 59, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 155, 59, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px; pointer-events: none;
+        }
+        .moving-truck { position: absolute; bottom: 110px; left: -120px; z-index: 3; font-size: 34px; color: var(--gold); opacity: 0.7; animation: truckDrive 14s linear infinite; }
+        @keyframes truckDrive { 0% { left: -120px; } 100% { left: calc(100% + 120px); } }
+        .hero-content { position: relative; z-index: 4; text-align: center; max-width: 950px; padding: 0 30px; animation: heroFadeIn 1s ease both; }
+        @keyframes heroFadeIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(212, 155, 59, 0.13); border: 1px solid rgba(212, 155, 59, 0.35); color: var(--gold-light); padding: 8px 20px; border-radius: 50px; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 24px; }
+        .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 8vw, 96px); color: var(--white); line-height: 0.92; letter-spacing: 3px; margin-bottom: 24px; text-shadow: 0 4px 40px rgba(0,0,0,0.5); }
+        .hero-title span { color: var(--gold); }
+        .hero-desc { color: #bcc8dc; font-size: 1.1rem; line-height: 1.7; max-width: 620px; margin: 0 auto 36px; font-weight: 300; }
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 15px 32px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); border: none; cursor: pointer; letter-spacing: 1px; text-transform: uppercase; }
+        .btn-primary { background: var(--gold); color: var(--navy); box-shadow: 0 8px 30px rgba(212, 155, 59, 0.4); }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(212, 155, 59, 0.55); }
+        .btn-outline { border: 2px solid rgba(255,255,255,0.35); color: white; background: transparent; }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+        .btn:disabled { opacity: 0.5; pointer-events: none; }
+        .hero-scroll-indicator { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--gray); font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: bounceDown 2s ease infinite; }
+        @keyframes bounceDown { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(10px)} }
+
+        /* Ticker */
+        .ticker-section { background: var(--navy); padding: 13px 0; overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(212,155,59,0.2); border-bottom: 1px solid rgba(212,155,59,0.2); }
+        .ticker-track { display: inline-flex; animation: ticker 28s linear infinite; }
+        .ticker-item { display: inline-flex; align-items: center; gap: 8px; padding: 0 35px; color: #cbd5e1; font-weight: 600; font-size: 0.8rem; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; }
+        .ticker-item i { color: var(--gold); font-size: 0.85rem; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Sections */
+        .section { padding: 90px 30px; }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section-tag { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+        .section-tag::before { content: ''; width: 22px; height: 2px; background: var(--gold); }
+        .section-title { font-family: 'Bebas Neue', 'Outfit', sans-serif; font-size: clamp(34px, 4.5vw, 54px); color: #0f172a; letter-spacing: 1.5px; line-height: 1; margin-bottom: 14px; }
+        .section-title.light { color: var(--white); }
+        .section-desc { color: #6b7a99; font-size: 1rem; line-height: 1.8; max-width: 580px; font-weight: 300; }
+        .section-desc.light { color: #8e9ab0; }
+        .text-center { text-align: center; }
+        .text-center .section-desc { margin: 0 auto; }
+
+        /* Services */
+        #services { background: var(--offwhite); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 50px; }
+        .service-card { background: var(--white); border-radius: var(--radius); padding: 38px 30px; text-align: center; box-shadow: 0 8px 28px rgba(0,0,0,0.04); border: 1px solid transparent; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform 0.4s ease; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 25px 60px rgba(0,0,0,0.12); border-color: rgba(212,155,59,0.3); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .svc-icon-circle { width: 64px; height: 64px; background: var(--gold-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--gold); margin: 0 auto 20px; transition: all 0.4s ease; }
+        .service-card:hover .svc-icon-circle { background: var(--gold); color: var(--navy); transform: rotateY(180deg); box-shadow: 0 0 30px rgba(212,155,59,0.5); }
+        .service-card h3 { font-family: 'Barlow Condensed', 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+        .service-card p { color: #6b7a99; font-size: 0.9rem; line-height: 1.7; font-weight: 300; }
+
+        /* About */
+        #about { background: var(--navy); position: relative; overflow: hidden; }
+        #about::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(212,155,59,0.06) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 40px; position: relative; z-index: 1; }
+        .about-img-wrapper { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+        .about-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .about-img-wrapper:hover img { transform: scale(1.05); }
+        .about-badge { position: absolute; bottom: 20px; right: -15px; background: var(--gold); padding: 16px 22px; border-radius: 6px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .about-badge .num { font-family: 'Bebas Neue'; font-size: 2.4rem; color: var(--navy); line-height: 1; }
+        .about-badge .lbl { font-size: 0.65rem; font-weight: 700; color: var(--navy); letter-spacing: 2px; text-transform: uppercase; }
+        .about-features { display: flex; flex-direction: column; gap: 22px; margin-top: 28px; }
+        .about-feat { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); transition: 0.3s; }
+        .about-feat:hover { background: rgba(255,255,255,0.06); border-color: rgba(212,155,59,0.3); }
+        .about-feat-icon { min-width: 40px; height: 40px; background: rgba(212,155,59,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--gold); }
+        .about-feat h4 { color: var(--white); font-weight: 700; margin-bottom: 3px; font-size: 0.95rem; }
+        .about-feat p { color: var(--gray); font-size: 0.84rem; line-height: 1.5; font-weight: 300; }
+        .about-counters { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
+        .about-counter { text-align: center; color: var(--white); }
+        .about-counter .count-num { font-family: 'Bebas Neue'; font-size: 3rem; color: var(--gold); line-height: 1; }
+        .about-counter .count-lbl { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+
+        /* Vision */
+        .vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; }
+        .vision-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); border: 1px solid rgba(212,155,59,0.2); border-radius: var(--radius); padding: 40px 30px; text-align: center; transition: transform 0.4s; }
+        .vision-card:hover { transform: translateY(-8px); border-color: var(--gold); }
+        .vision-card .icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; }
+        .vision-card h3 { color: var(--white); font-family: 'Bebas Neue'; font-size: 1.8rem; margin-bottom: 15px; }
+        .vision-card p { color: var(--gray); font-weight: 300; }
+
+        /* Send Parcel */
+        #send-parcel { background: #f1f5f9; }
+        .wizard-container {
+            background: var(--white); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 800px; margin: 40px auto 0; padding: 40px;
+        }
+        .wizard-steps { display: flex; justify-content: center; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+        .w-step { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.85rem; color: #94a3b8; opacity: 0.6; }
+        .w-step .step-num { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; background: white; transition: 0.3s; }
+        .w-step.active { color: var(--gold); opacity: 1; }
+        .w-step.active .step-num { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+        .w-step.completed { color: var(--navy); opacity: 1; }
+        .w-step.completed .step-num { background: var(--navy); border-color: var(--navy); color: var(--gold); }
+        .form-step { display: none; }
+        .form-step.active { display: block; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.85rem; color: var(--navy); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-family: 'Barlow', sans-serif; font-size: 0.9rem; transition: var(--transition); background: #fafbfc; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); outline: none; background: white; }
+        .file-upload-area { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 24px; text-align: center; cursor: pointer; transition: var(--transition); background: #f8fafc; }
+        .file-upload-area:hover { border-color: var(--gold); background: #fffbf0; }
+        .file-upload-area img { max-height: 120px; display: none; margin-top: 10px; border-radius: 8px; }
+        .review-summary { background: #f8fafc; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+        .review-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+        .review-row:last-child { border-bottom: none; }
+        .review-label { color: #64748b; font-weight: 500; }
+        .review-value { color: #1e293b; font-weight: 600; text-align: right; }
+        .tracking-number-display { font-family: 'Bebas Neue'; font-size: 2.5rem; color: var(--gold); letter-spacing: 4px; background: var(--navy); padding: 10px 20px; border-radius: 8px; display: inline-block; margin: 16px 0; }
+
+        /* Tracking */
+        #tracking { background: #f1f5f9; }
+        .tracking-wrapper { background: var(--navy); border-radius: 20px; padding: 45px 35px; margin-top: 40px; box-shadow: 0 15px 50px rgba(0,0,0,0.15); }
+        .tracking-input-row { display: flex; gap: 12px; max-width: 520px; margin: 0 auto 30px; flex-wrap: wrap; justify-content: center; }
+        .tracking-input-row input { flex: 1; min-width: 220px; padding: 17px 24px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.15); font-size: 1rem; background: rgba(255,255,255,0.06); color: white; transition: var(--transition); outline: none; }
+        .tracking-input-row input::placeholder { color: var(--gray); }
+        .tracking-input-row input:focus { border-color: var(--gold); background: rgba(255,255,255,0.1); }
+        .timeline-tracker { margin-top: 30px; }
+        .track-stage { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; opacity: 0.4; transition: opacity 0.5s; }
+        .track-stage.active { opacity: 1; }
+        .track-stage .stage-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--navy-light); display: flex; align-items: center; justify-content: center; color: var(--gray); flex-shrink: 0; }
+        .track-stage.active .stage-icon { background: var(--gold); color: var(--navy); }
+        .stage-info h4 { color: white; font-size: 1rem; margin-bottom: 2px; }
+        .stage-info p { color: #94a3b8; font-size: 0.8rem; }
+
+        /* Receiver Portal specific */
+        #receiver-content { display: none; min-height: 100vh; padding: 120px 20px 40px; background: var(--navy); }
+        .receiver-card { max-width: 600px; margin: 0 auto; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); border: 1px solid rgba(212,155,59,0.2); border-radius: var(--radius); padding: 40px 30px; text-align: center; color: white; }
+        .receiver-card h2 { font-family: 'Bebas Neue'; font-size: 2.2rem; margin-bottom: 20px; color: var(--gold); }
+        .receiver-input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        .receiver-input-group input { flex: 1; padding: 14px 18px; border-radius: 50px; border: 2px solid rgba(212,155,59,0.3); background: rgba(255,255,255,0.05); color: white; font-size: 1rem; }
+        .receiver-input-group input::placeholder { color: var(--gray); }
+        .receiver-input-group input:focus { border-color: var(--gold); }
+        .parcel-details { display: none; background: rgba(255,255,255,0.05); border-radius: var(--radius); padding: 20px; margin: 20px 0; text-align: left; }
+        .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .detail-label { color: var(--gray); }
+        .detail-value { color: white; font-weight: 600; }
+        .payment-section { display: none; margin-top: 20px; }
+        .payment-options { display: flex; gap: 15px; justify-content: center; margin: 20px 0; }
+        .payment-card { border: 2px solid rgba(212,155,59,0.3); padding: 15px 20px; border-radius: 8px; cursor: pointer; transition: 0.3s; color: white; }
+        .payment-card.selected { border-color: var(--gold); background: rgba(212,155,59,0.1); }
+        .payment-card i { font-size: 1.5rem; color: var(--gold); }
+        .mpesa-input { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.1); border-radius: 50px; padding: 0 15px; margin-top: 15px; }
+        .mpesa-input input { background: none; border: none; padding: 14px 0; color: white; width: 100%; }
+        .mpesa-input input:focus { outline: none; }
+        .receiver-timeline { display: none; margin-top: 30px; text-align: left; }
+        .back-home-btn { margin-top: 30px; color: var(--gold); text-decoration: none; font-weight: 600; }
+
+        .footer {
+            background: var(--navy); color: white; padding: 60px 30px 30px; border-top: 2px solid var(--gold);
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .footer-col h5 { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; font-weight: 700; }
+        .footer-col p, .footer-col a { color: var(--gray); text-decoration: none; font-size: 0.85rem; display: block; margin-bottom: 8px; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--gold); }
+        .social-icons { display: flex; gap: 10px; margin-top: 12px; }
+        .social-icons a { width: 36px; height: 36px; border: 1px solid rgba(212,155,59,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gray); transition: var(--transition); }
+        .social-icons a:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); color: var(--gray); font-size: 0.8rem; }
+
+        .back-to-top { position: fixed; bottom: 24px; right: 90px; width: 44px; height: 44px; background: var(--navy); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--gold); opacity: 0; transition: opacity 0.3s; z-index: 999; }
+        .back-to-top.show { opacity: 1; }
+        .wa-float { position: fixed; bottom: 24px; right: 24px; width: 52px; height: 52px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; text-decoration: none; box-shadow: 0 4px 22px rgba(37, 211, 102, 0.5); z-index: 999; transition: transform 0.3s; }
+        .wa-float:hover { transform: scale(1.1); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: fixed; top: var(--header-height); left: 0; width: 100%; background: var(--navy); flex-direction: column; padding: 20px; }
+            .nav-links.open { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .about-grid, .vision-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="phoenix-icon"><i class="fas fa-fire"></i></div>
+        <p data-lang-key="loading">Loading Phoenix...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner" id="mainHeaderContent">
+            <a href="#hero" class="logo-area">
+                <div class="logo-icon"><i class="fas fa-fire"></i></div>
+                <div class="logo-text">
+                    <span class="company-name">PHOENIX</span>
+                    <span class="company-sub">GLOBAL DELIVERIES</span>
+                </div>
+            </a>
+            <nav id="mainNav">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero" class="active" data-lang-key="nav-home">Home</a></li>
+                    <li><a href="#services" data-lang-key="nav-services">Services</a></li>
+                    <li><a href="#about" data-lang-key="nav-about">About</a></li>
+                    <li><a href="#send-parcel" data-lang-key="nav-send">Send Parcel</a></li>
+                    <li><a href="#tracking" data-lang-key="nav-tracking">Track</a></li>
+                </ul>
+            </nav>
+            <div style="display:flex; align-items:center;">
+                <div class="lang-toggle" id="langToggle">
+                    <button class="lang-option active-lang" data-lang-code="sw">🇹🇿 SW</button>
+                    <button class="lang-option" data-lang-code="en">🇬🇧 EN</button>
+                </div>
+                <div class="notif-bell" id="notifBell">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notifCount" style="display:none;">0</span>
+                    <div class="notif-dropdown" id="notifDropdown"></div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div class="header-inner" id="receiverHeaderContent" style="display: none;">
+            <a href="#" class="logo-area" onclick="switchToMain()">
+                <div class="logo-icon"><i class="fas fa-fire"></i></div>
+                <div class="logo-text"><span class="company-name">PHOENIX</span></div>
+            </a>
+            <span style="color:var(--gold); font-weight:600;">Receiver Portal</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Hero -->
+        <section id="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-grid-pattern"></div>
+            <div class="moving-truck"><i class="fas fa-truck"></i></div>
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-globe"></i> <span data-lang-key="hero-badge">Global Logistics Partner</span></div>
+                <h1 class="hero-title"><span data-lang-key="hero-line1">MOVING</span><br><span data-lang-key="hero-line2">YOUR WORLD</span><br><span data-lang-key="hero-line3">FORWARD</span></h1>
+                <p class="hero-desc" data-lang-key="hero-desc">Phoenix Global Deliveries — international freight, courier, warehousing and supply chain solutions.</p>
+                <div class="hero-actions">
+                    <a href="#send-parcel" class="btn btn-primary"><i class="fas fa-box"></i> <span data-lang-key="hero-btn1">Send Parcel</span></a>
+                    <a href="#tracking" class="btn btn-outline"><i class="fas fa-search"></i> <span data-lang-key="hero-btn2">Track Shipment</span></a>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator"><span data-lang-key="scroll">Scroll</span><i class="fas fa-chevron-down"></i></div>
+        </section>
+
+        <!-- Ticker -->
+        <div class="ticker-section"><div class="ticker-track" id="tickerTrack"></div></div>
+
+        <!-- Services -->
+        <section id="services" class="section">
+            <div class="section-inner text-center">
+                <span class="section-tag reveal" data-lang-key="svc-tag">What We Offer</span>
+                <h2 class="section-title reveal" data-lang-key="svc-title">OUR LOGISTICS SERVICES</h2>
+                <div class="services-grid">
+                    <div class="service-card reveal"><div class="svc-icon-circle"><i class="fas fa-truck"></i></div><h3 data-lang-key="svc1-title">Road Freight</h3><p data-lang-key="svc1-desc">Fast, secure road transport across Africa.</p></div>
+                    <div class="service-card reveal"><div class="svc-icon-circle"><i class="fas fa-plane"></i></div><h3 data-lang-key="svc2-title">Air Freight</h3><p data-lang-key="svc2-desc">Urgent international air cargo.</p></div>
+                    <div class="service-card reveal"><div class="svc-icon-circle"><i class="fas fa-ship"></i></div><h3 data-lang-key="svc3-title">Sea Freight</h3><p data-lang-key="svc3-desc">Cost‑effective ocean freight.</p></div>
+                    <div class="service-card reveal"><div class="svc-icon-circle"><i class="fas fa-warehouse"></i></div><h3 data-lang-key="svc4-title">Warehousing</h3><p data-lang-key="svc4-desc">Secure storage facilities.</p></div>
+                    <div class="service-card reveal"><div class="svc-icon-circle"><i class="fas fa-file-invoice"></i></div><h3 data-lang-key="svc5-title">Customs Clearance</h3><p data-lang-key="svc5-desc">Expert brokerage.</p></div>
+                    <div class="service-card reveal"><div class="svc-icon-circle"><i class="fas fa-motorcycle"></i></div><h3 data-lang-key="svc6-title">Last‑Mile Delivery</h3><p data-lang-key="svc6-desc">Same‑day delivery.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="section-inner">
+                <div class="about-grid">
+                    <div>
+                        <span class="section-tag reveal" data-lang-key="about-tag">Our Story</span>
+                        <h2 class="section-title light reveal" data-lang-key="about-title">GLOBAL REACH, LOCAL EXPERTISE</h2>
+                        <p class="section-desc light reveal" data-lang-key="about-desc">Founded in 2012, Phoenix Global Deliveries has grown from a regional courier to a worldwide logistics powerhouse.</p>
+                        <div class="about-features reveal">
+                            <div class="about-feat"><div class="about-feat-icon"><i class="fas fa-globe-africa"></i></div><div><h4 data-lang-key="about-feat1-title">150+ Countries</h4><p data-lang-key="about-feat1-desc">From Dar es Salaam to Dubai.</p></div></div>
+                            <div class="about-feat"><div class="about-feat-icon"><i class="fas fa-shield-alt"></i></div><div><h4 data-lang-key="about-feat2-title">Fully Insured</h4><p data-lang-key="about-feat2-desc">Every consignment covered.</p></div></div>
+                            <div class="about-feat"><div class="about-feat-icon"><i class="fas fa-headset"></i></div><div><h4 data-lang-key="about-feat3-title">24/7 Support</h4><p data-lang-key="about-feat3-desc">English & Swahili.</p></div></div>
+                        </div>
+                        <div class="about-counters reveal">
+                            <div class="about-counter"><div class="count-num" data-target="150">0</div><div class="count-lbl" data-lang-key="count1">Countries</div></div>
+                            <div class="about-counter"><div class="count-num" data-target="1200">0</div><div class="count-lbl" data-lang-key="count2">Happy Clients</div></div>
+                            <div class="about-counter"><div class="count-num" data-target="98">0</div><div class="count-lbl" data-lang-key="count3">On‑Time %</div></div>
+                            <div class="about-counter"><div class="count-num" data-target="12">0</div><div class="count-lbl" data-lang-key="count4">Years Active</div></div>
+                        </div>
+                    </div>
+                    <div class="about-img-wrapper reveal">
+                        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=800&q=80" alt="Operations">
+                        <div class="about-badge"><div class="num">12+</div><div class="lbl" data-lang-key="years-trust">Years of Trust</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision -->
+        <section id="vision" class="section" style="background: var(--navy);">
+            <div class="section-inner text-center">
+                <h2 class="section-title light reveal" data-lang-key="vision-title">VISION & MISSION</h2>
+                <div class="vision-grid">
+                    <div class="vision-card reveal"><div class="icon"><i class="fas fa-eye"></i></div><h3 data-lang-key="vision">Our Vision</h3><p data-lang-key="vision-desc">To be the most trusted logistics partner on the continent.</p></div>
+                    <div class="vision-card reveal"><div class="icon"><i class="fas fa-bullseye"></i></div><h3 data-lang-key="mission">Our Mission</h3><p data-lang-key="mission-desc">To empower businesses with seamless, secure supply chain solutions.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Send Parcel -->
+        <section id="send-parcel" class="section">
+            <div class="section-inner text-center">
+                <span class="section-tag reveal" data-lang-key="send-tag">Ship Now</span>
+                <h2 class="section-title reveal" data-lang-key="send-title">SEND A PARCEL</h2>
+                <div class="wizard-container reveal" id="wizardContainer">
+                    <div class="wizard-steps">
+                        <div class="w-step active" id="stepIndicator1"><span class="step-num">1</span> Details</div>
+                        <div class="w-step" id="stepIndicator2"><span class="step-num">2</span> Review</div>
+                        <div class="w-step" id="stepIndicator3"><span class="step-num">3</span> Confirm & Send</div>
+                    </div>
+
+                    <!-- Step 1: Details -->
+                    <div class="form-step active" id="step1">
+                        <div class="form-row">
+                            <div class="form-group"><label data-lang-key="senderName">Sender Name *</label><input type="text" id="senderName" required></div>
+                            <div class="form-group"><label data-lang-key="senderPhone">Sender Phone *</label><input type="tel" id="senderPhone" required></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label data-lang-key="receiverName">Receiver Name *</label><input type="text" id="receiverName" required></div>
+                            <div class="form-group"><label data-lang-key="receiverPhone">Receiver Phone *</label><input type="tel" id="receiverPhone" required></div>
+                        </div>
+                        <div class="form-group"><label data-lang-key="receiverEmail">Receiver Email (for notification)</label><input type="email" id="receiverEmail"></div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Origin Country *</label>
+                                <select id="originCountry" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="KE">Kenya 🇰🇪</option><option value="TZ">Tanzania 🇹🇿</option><option value="UG">Uganda 🇺🇬</option><option value="RW">Rwanda 🇷🇼</option>
+                                    <option value="GB">UK 🇬🇧</option><option value="US">USA 🇺🇸</option><option value="CN">China 🇨🇳</option><option value="AE">UAE 🇦🇪</option><option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Destination Country *</label>
+                                <select id="destCountry" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="KE">Kenya 🇰🇪</option><option value="TZ">Tanzania 🇹🇿</option><option value="UG">Uganda 🇺🇬</option><option value="RW">Rwanda 🇷🇼</option>
+                                    <option value="GB">UK 🇬🇧</option><option value="US">USA 🇺🇸</option><option value="CN">China 🇨🇳</option><option value="AE">UAE 🇦🇪</option><option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="background:#f8fafc; border-radius:8px; padding:12px; color:var(--navy);">
+                            <i class="fas fa-info-circle"></i> <strong>Receiver will pay shipping costs.</strong>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-key="parcelType">Parcel Type *</label>
+                            <select id="parcelType" required>
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="electronics" data-lang-key="electronics">Electronics</option>
+                                <option value="documents" data-lang-key="documents">Documents</option>
+                                <option value="fragile" data-lang-key="fragile">Fragile</option>
+                                <option value="other" data-lang-key="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label data-lang-key="parcelDesc">Description</label><input type="text" id="parcelDesc"></div>
+                        <div class="form-group">
+                            <label data-lang-key="parcelImage">Parcel Image (optional)</label>
+                            <div class="file-upload-area" id="fileDrop">
+                                <i class="fas fa-cloud-upload-alt" style="font-size:2rem;color:var(--navy);"></i>
+                                <p data-lang-key="dropText">Click or drag image here</p>
+                                <input type="file" id="parcelImageInput" accept="image/*" hidden>
+                                <img id="imagePreview" alt="Preview">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="goToReview()"><span data-lang-key="continue">Review Details</span> <i class="fas fa-arrow-right"></i></button>
+                    </div>
+
+                    <!-- Step 2: Review -->
+                    <div class="form-step" id="step2">
+                        <h3 style="color:var(--navy); margin-bottom:20px;">Review Your Shipment</h3>
+                        <div class="review-summary" id="reviewContent"></div>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn btn-outline" style="border-color:#cbd5e1; color:#333; flex:1;" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Edit</button>
+                            <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="submitParcel()"><span data-lang-key="confirmSend">Confirm & Register</span> <i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Confirmation & Send -->
+                    <div class="form-step" id="step3">
+                        <div class="text-center">
+                            <i class="fas fa-check-circle" style="font-size:3rem; color:var(--gold);"></i>
+                            <h3 data-lang-key="orderSuccess">Parcel Registered!</h3>
+                            <p data-lang-key="trackingNumberLabel">Your Tracking Number:</p>
+                            <div class="tracking-number-display" id="generatedTracking">PGD-000000</div>
+                            <p id="sendStatusMessage">Receiver has been notified. Waiting for payment...</p>
+                            <button id="sendParcelBtn" class="btn btn-primary" style="display:none;" onclick="confirmSendParcel()"><i class="fas fa-truck"></i> Send Parcel Now</button>
+                            <div style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
+                                <a href="#tracking" class="btn btn-primary" onclick="prefillTracking()"><i class="fas fa-search"></i> Track Parcel</a>
+                                <button class="btn btn-outline" style="border-color:#cbd5e1; color:#333;" onclick="resetForm()"><span data-lang-key="sendAnother">Send Another</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tracking -->
+        <section id="tracking" class="section">
+            <div class="section-inner text-center">
+                <span class="section-tag reveal" data-lang-key="track-tag">Live Tracking</span>
+                <h2 class="section-title reveal" data-lang-key="track-title">WHERE IS YOUR SHIPMENT?</h2>
+                <div class="tracking-wrapper reveal">
+                    <div class="tracking-input-row">
+                        <input type="text" id="trackInputLarge" placeholder="Enter tracking number" data-lang-key="track-placeholder">
+                        <button class="btn btn-primary" id="trackBtnLarge"><i class="fas fa-search"></i> <span data-lang-key="track-btn">Track</span></button>
+                    </div>
+                    <div class="timeline-tracker" id="trackingTimeline">
+                        <div class="track-stage" data-stage="0"><div class="stage-icon"><i class="fas fa-credit-card"></i></div><div class="stage-info"><h4>Payment</h4><p>Awaiting payment</p></div></div>
+                        <div class="track-stage" data-stage="1"><div class="stage-icon"><i class="fas fa-check-circle"></i></div><div class="stage-info"><h4>Dispatched</h4><p>Sender confirmed</p></div></div>
+                        <div class="track-stage" data-stage="2"><div class="stage-icon"><i class="fas fa-box"></i></div><div class="stage-info"><h4>Picked Up</h4><p>Parcel collected</p></div></div>
+                        <div class="track-stage" data-stage="3"><div class="stage-icon"><i class="fas fa-truck"></i></div><div class="stage-info"><h4>In Transit</h4><p>On the way</p></div></div>
+                        <div class="track-stage" data-stage="4"><div class="stage-icon"><i class="fas fa-home"></i></div><div class="stage-info"><h4>Delivered</h4><p>Handed to receiver</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-col"><h5>PHOENIX GLOBAL</h5><p data-lang-key="footer-desc">Your logistics partner since 2012.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div>
+                <div class="footer-col"><h5 data-lang-key="footer-services">Services</h5><a href="#">Road Freight</a><a href="#">Air Freight</a><a href="#">Sea Freight</a></div>
+                <div class="footer-col"><h5 data-lang-key="footer-company">Company</h5><a href="#about">About</a><a href="#">Careers</a></div>
+                <div class="footer-col"><h5 data-lang-key="footer-contact">Contact</h5><p>info@phoenixglobal.co.tz</p><p>+255 700 000 000</p></div>
+            </div>
+            <div class="footer-bottom">© <span id="year"></span> Phoenix Global Deliveries. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <!-- Receiver Content -->
+    <div id="receiver-content">
+        <div class="receiver-card">
+            <h2>Receiver Portal</h2>
+            <p style="color:var(--gray); margin-bottom:20px;">Enter the tracking number sent to you.</p>
+            <div class="receiver-input-group">
+                <input type="text" id="receiverTrackingInput" placeholder="e.g. PGD-ABCDEF">
+                <button class="btn btn-primary" id="receiverLoadBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="parcel-details" id="receiverParcelDetails">
+                <h3 style="color:var(--gold);">Parcel Information</h3>
+                <div id="receiverDetailsContent"></div>
+                <img id="receiverParcelImage" style="max-width:200px; border-radius:8px; margin-top:10px; display:none;">
+            </div>
+            <div class="payment-section" id="receiverPaymentSection">
+                <h3 style="color:var(--gold);">Pay to Release Parcel</h3>
+                <div class="payment-options">
+                    <div class="payment-card selected" id="recMpesaOption"><i class="fas fa-mobile-alt"></i> M‑Pesa</div>
+                    <div class="payment-card" id="recBankOption"><i class="fas fa-university"></i> Bank</div>
+                </div>
+                <div id="recMpesaForm">
+                    <div class="mpesa-input">
+                        <i class="fas fa-phone-alt" style="color:var(--gold);"></i>
+                        <input type="tel" id="recMpesaNumber" placeholder="07xx xxx xxx">
+                    </div>
+                    <button class="btn btn-primary" id="recMpesaPayBtn" style="width:100%; margin-top:10px;"><i class="fas fa-mobile-alt"></i> Pay with M‑Pesa</button>
+                </div>
+                <div id="recBankForm" style="display:none;">
+                    <p>Bank: NBC | Account: 0123456789 | Name: Phoenix Global</p>
+                    <button class="btn btn-primary" id="recBankPayBtn" style="width:100%;">I have paid</button>
+                </div>
+                <p id="recPaymentConf" style="display:none; color:green;"></p>
+            </div>
+            <div class="receiver-timeline" id="receiverTimeline">
+                <h3 style="color:var(--gold);">Shipment Progress</h3>
+                <div class="track-stage" id="rt0"><div class="stage-icon"><i class="fas fa-credit-card"></i></div><div class="stage-info"><h4>Payment Received</h4><p>Parcel released</p></div></div>
+                <div class="track-stage" id="rt1"><div class="stage-icon"><i class="fas fa-check-circle"></i></div><div class="stage-info"><h4>Dispatched</h4><p>Sender confirmed</p></div></div>
+                <div class="track-stage" id="rt2"><div class="stage-icon"><i class="fas fa-box"></i></div><div class="stage-info"><h4>Picked Up</h4><p>Collected</p></div></div>
+                <div class="track-stage" id="rt3"><div class="stage-icon"><i class="fas fa-truck"></i></div><div class="stage-info"><h4>In Transit</h4><p>On the way</p></div></div>
+                <div class="track-stage" id="rt4"><div class="stage-icon"><i class="fas fa-home"></i></div><div class="stage-info"><h4>Delivered</h4><p>Handed to you</p></div></div>
+            </div>
+            <a href="#" class="back-home-btn" onclick="switchToMain()">← Back to Home</a>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+    <a href="https://wa.me/255700000000" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // Translations (abbreviated)
+        const sw = {
+            'loading': 'Inapakia Phoenix...',
+            'nav-home': 'Nyumbani', 'nav-services': 'Huduma', 'nav-about': 'Kuhusu', 'nav-send': 'Tuma Kifurushi', 'nav-tracking': 'Fuatilia',
+            'hero-badge': 'Mshirika wa Kimataifa', 'hero-line1': 'SOGEZA', 'hero-line2': 'DUNIA YAKO', 'hero-line3': 'MBELE',
+            'hero-desc': 'Phoenix Global Deliveries — usafirishaji wa kimataifa, ghala, na ugavi.',
+            'hero-btn1': 'Tuma Kifurushi', 'hero-btn2': 'Fuatilia Mzigo', 'scroll': 'Telezesha',
+            'svc-tag': 'Tunachotoa', 'svc-title': 'HUDUMA ZETU',
+            'svc1-title': 'Barabarani', 'svc1-desc': 'Usafirishaji wa barabara salama.', 'svc2-title': 'Anga', 'svc2-desc': 'Mizigo ya haraka.', 'svc3-title': 'Bahari', 'svc3-desc': 'Gharama nafuu.', 'svc4-title': 'Ghala', 'svc4-desc': 'Hifadhi salama.', 'svc5-title': 'Forodha', 'svc5-desc': 'Usimamizi wa forodha.', 'svc6-title': 'Hatua ya Mwisho', 'svc6-desc': 'Utoaji wa haraka.',
+            'about-tag': 'Hadithi Yetu', 'about-title': 'UFIKIAJI DUNIA, UTAALAM WA NDANI', 'about-desc': 'Ilianzishwa 2012, Phoenix imekua na mtandao wa nchi 150.',
+            'about-feat1-title': 'Nchi 150+', 'about-feat1-desc': 'Dar hadi Dubai.', 'about-feat2-title': 'Bima Kamili', 'about-feat2-desc': 'Kila mzigo unalindwa.', 'about-feat3-title': 'Msaada 24/7', 'about-feat3-desc': 'Kiingereza na Kiswahili.',
+            'count1': 'Nchi', 'count2': 'Wateja', 'count3': 'Kwa Wakati %', 'count4': 'Miaka', 'years-trust': 'Miaka ya Uaminifu',
+            'vision-title': 'DIRA & DHAMIRA', 'vision': 'Dira Yetu', 'vision-desc': 'Kuwa mshirika anayeaminika zaidi barani.', 'mission': 'Dhamira Yetu', 'mission-desc': 'Kuwawezesha wateja kwa suluhu bora za ugavi.',
+            'send-tag': 'Tuma Sasa', 'send-title': 'TUMA KIFURUSHI',
+            'senderName': 'Jina la Mtumaji *', 'senderPhone': 'Simu ya Mtumaji *', 'receiverName': 'Jina la Mpokeaji *', 'receiverPhone': 'Simu ya Mpokeaji *', 'receiverEmail': 'Barua Pepe ya Mpokeaji', 'parcelType': 'Aina ya Kifurushi *', 'electronics': 'Elektroniki', 'documents': 'Nyaraka', 'fragile': 'Vinavyovunjika', 'other': 'Nyingine', 'parcelDesc': 'Maelezo', 'parcelImage': 'Picha ya Kifurushi', 'dropText': 'Bofya au buruta picha hapa', 'continue': 'Thibitisha Maelezo', 'confirmSend': 'Thibitisha & Tuma',
+            'orderSuccess': 'Mzigo Umesajiliwa!', 'trackingNumberLabel': 'Nambari ya Ufuatiliaji:', 'sendAnother': 'Tuma Kingine',
+            'track-tag': 'Ufuatiliaji', 'track-title': 'MZIGO WAKO UKO WAPI?', 'track-placeholder': 'Ingiza nambari', 'track-btn': 'Fuatilia',
+            'footer-desc': 'Mshirika wako tangu 2012.', 'footer-services': 'Huduma', 'footer-company': 'Kampuni', 'footer-contact': 'Mawasiliano'
+        };
+        const en = {
+            'loading': 'Loading Phoenix...',
+            'nav-home': 'Home', 'nav-services': 'Services', 'nav-about': 'About', 'nav-send': 'Send Parcel', 'nav-tracking': 'Track',
+            'hero-badge': 'Global Logistics Partner', 'hero-line1': 'MOVING', 'hero-line2': 'YOUR WORLD', 'hero-line3': 'FORWARD',
+            'hero-desc': 'Phoenix Global Deliveries — international freight, courier, warehousing and supply chain solutions.',
+            'hero-btn1': 'Send Parcel', 'hero-btn2': 'Track Shipment', 'scroll': 'Scroll',
+            'svc-tag': 'What We Offer', 'svc-title': 'OUR SERVICES',
+            'svc1-title': 'Road Freight', 'svc1-desc': 'Fast, secure road transport.', 'svc2-title': 'Air Freight', 'svc2-desc': 'Urgent air cargo.', 'svc3-title': 'Sea Freight', 'svc3-desc': 'Cost‑effective ocean freight.', 'svc4-title': 'Warehousing', 'svc4-desc': 'Secure storage.', 'svc5-title': 'Customs', 'svc5-desc': 'Expert clearance.', 'svc6-title': 'Last‑Mile', 'svc6-desc': 'Same‑day delivery.',
+            'about-tag': 'Our Story', 'about-title': 'GLOBAL REACH, LOCAL EXPERTISE', 'about-desc': 'Founded in 2012, Phoenix has grown to a worldwide network spanning 150+ countries.',
+            'about-feat1-title': '150+ Countries', 'about-feat1-desc': 'From Dar to Dubai.', 'about-feat2-title': 'Fully Insured', 'about-feat2-desc': 'Every consignment covered.', 'about-feat3-title': '24/7 Support', 'about-feat3-desc': 'English & Swahili.',
+            'count1': 'Countries', 'count2': 'Happy Clients', 'count3': 'On‑Time %', 'count4': 'Years Active', 'years-trust': 'Years of Trust',
+            'vision-title': 'VISION & MISSION', 'vision': 'Our Vision', 'vision-desc': 'To be the most trusted logistics partner on the continent.', 'mission': 'Our Mission', 'mission-desc': 'To empower businesses with seamless, secure supply chain solutions.',
+            'send-tag': 'Ship Now', 'send-title': 'SEND A PARCEL',
+            'senderName': 'Sender Name *', 'senderPhone': 'Sender Phone *', 'receiverName': 'Receiver Name *', 'receiverPhone': 'Receiver Phone *', 'receiverEmail': 'Receiver Email', 'parcelType': 'Parcel Type *', 'electronics': 'Electronics', 'documents': 'Documents', 'fragile': 'Fragile', 'other': 'Other', 'parcelDesc': 'Description', 'parcelImage': 'Parcel Image', 'dropText': 'Click or drag image here', 'continue': 'Review Details', 'confirmSend': 'Confirm & Send',
+            'orderSuccess': 'Parcel Registered!', 'trackingNumberLabel': 'Your Tracking Number:', 'sendAnother': 'Send Another',
+            'track-tag': 'Live Tracking', 'track-title': 'WHERE IS YOUR SHIPMENT?', 'track-placeholder': 'Enter tracking number', 'track-btn': 'Track',
+            'footer-desc': 'Your logistics partner since 2012.', 'footer-services': 'Services', 'footer-company': 'Company', 'footer-contact': 'Contact'
+        };
+
+        let currentLang = localStorage.getItem('phx-lang') || 'sw';
+        function t() { return currentLang === 'sw' ? sw : en; }
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('phx-lang', lang);
+            document.querySelectorAll('[data-lang-key]').forEach(el => {
+                const key = el.dataset.langKey;
+                if (t()[key]) {
+                    if (['INPUT','TEXTAREA'].includes(el.tagName)) el.placeholder = t()[key];
+                    else el.textContent = t()[key];
+                }
+            });
+            document.querySelectorAll('.lang-option').forEach(b => b.classList.toggle('active-lang', b.dataset.langCode === lang));
+            updateTicker();
+        }
+
+        function updateTicker() {
+            const items = [
+                { icon: 'fa-globe-africa', text: '🇹🇿 Tanzania' }, { icon: 'fa-globe', text: '🇰🇪 Kenya' },
+                { icon: 'fa-globe', text: '🇺🇬 Uganda' }, { icon: 'fa-globe', text: '🇷🇼 Rwanda' },
+                { icon: 'fa-globe', text: '🇦🇪 Dubai' }, { icon: 'fa-globe', text: '🇨🇳 China' },
+                { icon: 'fa-globe', text: '🇬🇧 UK' }, { icon: 'fa-globe', text: '🇺🇸 USA' }
+            ];
+            const doubled = [...items, ...items];
+            document.getElementById('tickerTrack').innerHTML = doubled.map(i => `<span class="ticker-item"><i class="fas ${i.icon}"></i> ${i.text}</span>`).join('');
+        }
+        applyLanguage(currentLang);
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        window.addEventListener('load', () => setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 700));
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
+        document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+        document.getElementById('langToggle').addEventListener('click', e => {
+            const btn = e.target.closest('.lang-option');
+            if (btn && btn.dataset.langCode !== currentLang) applyLanguage(btn.dataset.langCode);
+        });
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+            document.getElementById('backToTop').classList.toggle('show', window.scrollY > 500);
+        });
+        document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+        // Reveal
+        const revealObserver = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')), {threshold:0.15});
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        // Counters
+        const countObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if(e.isIntersecting) {
+                    const el=e.target, target=+el.dataset.target;
+                    let start=Date.now();
+                    const step=()=>{
+                        const p=Math.min((Date.now()-start)/2000,1);
+                        el.textContent=Math.floor(p*target);
+                        if(p<1) requestAnimationFrame(step);
+                        else el.textContent=target;
+                    };
+                    requestAnimationFrame(step);
+                    countObserver.unobserve(el);
+                }
+            });
+        },{threshold:0.5});
+        document.querySelectorAll('.count-num').forEach(c=>countObserver.observe(c));
+
+        // Notification system
+        let notifications = [];
+        const notifBell = document.getElementById('notifBell');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const notifCount = document.getElementById('notifCount');
+
+        function addNotification(message, trackingNumber) {
+            notifications.unshift({message, trackingNumber, time: new Date().toLocaleTimeString()});
+            updateNotifUI();
+            playSound();
+        }
+
+        function updateNotifUI() {
+            notifCount.textContent = notifications.length;
+            notifCount.style.display = notifications.length > 0 ? 'flex' : 'none';
+            notifDropdown.innerHTML = notifications.map(n => `<div class="notif-item"><strong>${n.message}</strong><br><small>Tracking: ${n.trackingNumber} · ${n.time}</small></div>`).join('');
+        }
+
+        function playSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = 800;
+                osc.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.1);
+            } catch(e) {}
+        }
+
+        notifBell.addEventListener('click', (e) => {
+            e.stopPropagation();
+            notifDropdown.classList.toggle('show');
+        });
+        document.addEventListener('click', () => notifDropdown.classList.remove('show'));
+
+        // ===== SENDER FLOW =====
+        let currentStep = 1;
+        let generatedTracking = '';
+
+        function goToStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${step}`).classList.add('active');
+            document.querySelectorAll('.w-step').forEach((w, i) => {
+                w.classList.remove('active', 'completed');
+                if (i+1 === step) w.classList.add('active');
+                else if (i+1 < step) w.classList.add('completed');
+            });
+            currentStep = step;
+            document.getElementById('wizardContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        window.prevStep = function(step) { goToStep(step); };
+
+        window.goToReview = function() {
+            const sender = document.getElementById('senderName').value.trim();
+            const sPhone = document.getElementById('senderPhone').value.trim();
+            const recName = document.getElementById('receiverName').value.trim();
+            const recPhone = document.getElementById('receiverPhone').value.trim();
+            const type = document.getElementById('parcelType').value;
+            const origin = document.getElementById('originCountry').value;
+            const dest = document.getElementById('destCountry').value;
+            if (!sender || !sPhone || !recName || !recPhone || !type || !origin || !dest) {
+                alert('Fill all required fields.');
+                return;
+            }
+            document.getElementById('reviewContent').innerHTML = `
+                <div class="review-row"><span class="review-label">Sender</span><span class="review-value">${sender} (${sPhone})</span></div>
+                <div class="review-row"><span class="review-label">Receiver</span><span class="review-value">${recName} (${recPhone})</span></div>
+                <div class="review-row"><span class="review-label">Origin</span><span class="review-value">${origin}</span></div>
+                <div class="review-row"><span class="review-label">Destination</span><span class="review-value">${dest}</span></div>
+                <div class="review-row"><span class="review-label">Payer</span><span class="review-value">Receiver</span></div>
+                <div class="review-row"><span class="review-label">Type</span><span class="review-value">${document.getElementById('parcelType').value}</span></div>
+                <div class="review-row"><span class="review-label">Description</span><span class="review-value">${document.getElementById('parcelDesc').value || '-'}</span></div>
+            `;
+            goToStep(2);
+        };
+
+        window.submitParcel = function() {
+            generatedTracking = 'PGD-' + Math.random().toString(36).substring(2,8).toUpperCase();
+            document.getElementById('generatedTracking').textContent = generatedTracking;
+            const parcel = {
+                sender: { name: document.getElementById('senderName').value, phone: document.getElementById('senderPhone').value },
+                receiver: { name: document.getElementById('receiverName').value, phone: document.getElementById('receiverPhone').value },
+                origin: document.getElementById('originCountry').value,
+                dest: document.getElementById('destCountry').value,
+                type: document.getElementById('parcelType').value,
+                description: document.getElementById('parcelDesc').value,
+                image: document.getElementById('imagePreview').src || '',
+                paid: false,
+                dispatched: false
+            };
+            localStorage.setItem('parcel_' + generatedTracking, JSON.stringify(parcel));
+            addNotification('Receiver notified. Awaiting payment.', generatedTracking);
+            // Simulate receiver receiving link automatically
+            const recPhone = document.getElementById('receiverPhone').value;
+            const link = `${location.origin}${location.pathname}?tracking=${generatedTracking}#receiver`;
+            // In real backend, send SMS/Email here.
+            console.log(`Simulating SMS to ${recPhone}: Your parcel ${generatedTracking} is ready. Pay here: ${link}`);
+            goToStep(3);
+            updateSendButtonStatus();
+        };
+
+        function updateSendButtonStatus() {
+            const parcel = JSON.parse(localStorage.getItem('parcel_' + generatedTracking));
+            const sendBtn = document.getElementById('sendParcelBtn');
+            const statusMsg = document.getElementById('sendStatusMessage');
+            if (!parcel) return;
+            if (parcel.paid && !parcel.dispatched) {
+                sendBtn.style.display = 'inline-flex';
+                statusMsg.textContent = 'Payment received! Click "Send Parcel" to dispatch.';
+                addNotification('Receiver has paid. Please confirm sending.', generatedTracking);
+            } else if (parcel.dispatched) {
+                sendBtn.style.display = 'none';
+                statusMsg.textContent = 'Parcel dispatched successfully!';
+                addNotification('Parcel dispatched. Tracking now active.', generatedTracking);
+            } else {
+                sendBtn.style.display = 'none';
+                statusMsg.textContent = 'Waiting for receiver to pay...';
+            }
+        }
+
+        window.confirmSendParcel = function() {
+            let parcel = JSON.parse(localStorage.getItem('parcel_' + generatedTracking));
+            if (parcel && parcel.paid) {
+                parcel.dispatched = true;
+                localStorage.setItem('parcel_' + generatedTracking, JSON.stringify(parcel));
+                updateSendButtonStatus();
+                addNotification('Parcel dispatched! Receiver will be notified.', generatedTracking);
+                // Simulate notification to receiver
+                addNotification('Your parcel has been dispatched! Track now.', generatedTracking); // this will also appear for receiver when they view
+                // In real backend, send push/SMS to receiver.
+            }
+        };
+
+        window.resetForm = function() {
+            document.querySelectorAll('#step1 input, #step1 select').forEach(el => el.value = '');
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('parcelImageInput').value = '';
+            goToStep(1);
+        };
+
+        // Image upload
+        const fileDrop = document.getElementById('fileDrop');
+        const fileInput = document.getElementById('parcelImageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        fileDrop.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFile);
+        fileDrop.addEventListener('dragover', e => e.preventDefault());
+        fileDrop.addEventListener('drop', e => { e.preventDefault(); fileInput.files = e.dataTransfer.files; handleFile(); });
+        function handleFile() {
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = e => { imagePreview.src = e.target.result; imagePreview.style.display = 'block'; };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Tracking
+        window.prefillTracking = function() {
+            document.getElementById('trackInputLarge').value = generatedTracking;
+            document.getElementById('trackBtnLarge').click();
+        };
+
+        const trackBtn = document.getElementById('trackBtnLarge');
+        const trackInput = document.getElementById('trackInputLarge');
+        let mainTrackingInterval;
+        function resetMainTracking() {
+            if (mainTrackingInterval) clearInterval(mainTrackingInterval);
+            document.querySelectorAll('#trackingTimeline .track-stage').forEach(s => s.classList.remove('active'));
+        }
+        function startMainTracking(trackingNumber) {
+            resetMainTracking();
+            const parcel = JSON.parse(localStorage.getItem('parcel_' + trackingNumber));
+            if (!parcel) return;
+            const stages = document.querySelectorAll('#trackingTimeline .track-stage');
+            let currentStage = 0;
+            if (parcel.paid) {
+                stages[0].classList.add('active');
+                stages[0].querySelector('p').textContent = 'Payment completed';
+                currentStage = 1;
+            }
+            if (parcel.dispatched) {
+                stages[1].classList.add('active');
+                currentStage = 2;
+            }
+            if (currentStage < stages.length) {
+                mainTrackingInterval = setInterval(() => {
+                    if (currentStage < stages.length) {
+                        stages[currentStage].classList.add('active');
+                        currentStage++;
+                    } else clearInterval(mainTrackingInterval);
+                }, 1500);
+            }
+        }
+
+        trackBtn.addEventListener('click', () => {
+            const val = trackInput.value.trim();
+            if (val) startMainTracking(val);
+            else resetMainTracking();
+        });
+        trackInput.addEventListener('keypress', e => { if (e.key === 'Enter') trackBtn.click(); });
+
+        updateTicker();
+
+        // ========== RECEIVER PORTAL ==========
+        function switchToMain() {
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('receiver-content').style.display = 'none';
+            document.getElementById('mainHeaderContent').style.display = 'flex';
+            document.getElementById('receiverHeaderContent').style.display = 'none';
+            window.history.pushState({}, '', location.pathname);
+        }
+
+        function switchToReceiver(trackingFromUrl) {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('receiver-content').style.display = 'block';
+            document.getElementById('mainHeaderContent').style.display = 'none';
+            document.getElementById('receiverHeaderContent').style.display = 'flex';
+            document.getElementById('receiverTrackingInput').value = trackingFromUrl || '';
+            if (trackingFromUrl) loadReceiverParcel(trackingFromUrl);
+        }
+
+        function loadReceiverParcel(trackingNumber) {
+            const parcel = JSON.parse(localStorage.getItem('parcel_' + trackingNumber));
+            if (!parcel) {
+                alert('Parcel not found.');
+                return;
+            }
+            document.getElementById('receiverParcelDetails').style.display = 'block';
+            document.getElementById('receiverDetailsContent').innerHTML = `
+                <div class="detail-row"><span class="detail-label">Sender</span><span class="detail-value">${parcel.sender.name} (${parcel.sender.phone})</span></div>
+                <div class="detail-row"><span class="detail-label">Receiver</span><span class="detail-value">${parcel.receiver.name} (${parcel.receiver.phone})</span></div>
+                <div class="detail-row"><span class="detail-label">Type</span><span class="detail-value">${parcel.type}</span></div>
+                <div class="detail-row"><span class="detail-label">Description</span><span class="detail-value">${parcel.description}</span></div>
+                <div class="detail-row"><span class="detail-label">Payer</span><span class="detail-value">Receiver (You)</span></div>
+            `;
+            const img = document.getElementById('receiverParcelImage');
+            if (parcel.image) {
+                img.src = parcel.image;
+                img.style.display = 'block';
+            } else img.style.display = 'none';
+
+            if (parcel.paid) {
+                document.getElementById('receiverPaymentSection').style.display = 'none';
+                startReceiverTimeline(parcel);
+            } else {
+                document.getElementById('receiverPaymentSection').style.display = 'block';
+                document.getElementById('receiverTimeline').style.display = 'none';
+            }
+        }
+
+        function startReceiverTimeline(parcel) {
+            document.getElementById('receiverTimeline').style.display = 'block';
+            const stages = ['rt0','rt1','rt2','rt3','rt4'];
+            let current = 0;
+            if (parcel.paid) {
+                document.getElementById('rt0').classList.add('active');
+                current = 1;
+            }
+            if (parcel.dispatched) {
+                document.getElementById('rt1').classList.add('active');
+                current = 2;
+            }
+            let interval = setInterval(() => {
+                if (current < stages.length) {
+                    document.getElementById(stages[current]).classList.add('active');
+                    current++;
+                } else clearInterval(interval);
+            }, 1500);
+        }
+
+        document.getElementById('receiverLoadBtn').addEventListener('click', () => {
+            const val = document.getElementById('receiverTrackingInput').value.trim();
+            if (val) loadReceiverParcel(val);
+        });
+        document.getElementById('receiverTrackingInput').addEventListener('keypress', e => { if (e.key==='Enter') document.getElementById('receiverLoadBtn').click(); });
+
+        // Receiver Payment
+        document.getElementById('recMpesaOption').addEventListener('click', () => {
+            document.getElementById('recMpesaOption').classList.add('selected');
+            document.getElementById('recBankOption').classList.remove('selected');
+            document.getElementById('recMpesaForm').style.display = 'block';
+            document.getElementById('recBankForm').style.display = 'none';
+        });
+        document.getElementById('recBankOption').addEventListener('click', () => {
+            document.getElementById('recBankOption').classList.add('selected');
+            document.getElementById('recMpesaOption').classList.remove('selected');
+            document.getElementById('recBankForm').style.display = 'block';
+            document.getElementById('recMpesaForm').style.display = 'none';
+        });
+
+        document.getElementById('recMpesaPayBtn').addEventListener('click', () => {
+            const phone = document.getElementById('recMpesaNumber').value.trim();
+            if (!phone) { alert('Enter M-Pesa number'); return; }
+            document.getElementById('recPaymentConf').style.display = 'block';
+            document.getElementById('recPaymentConf').textContent = '⏳ STK push sent. Please enter PIN.';
+            setTimeout(() => {
+                document.getElementById('recPaymentConf').textContent = '✅ Payment received!';
+                const tracking = document.getElementById('receiverTrackingInput').value.trim();
+                let parcel = JSON.parse(localStorage.getItem('parcel_' + tracking));
+                if (parcel) {
+                    parcel.paid = true;
+                    localStorage.setItem('parcel_' + tracking, JSON.stringify(parcel));
+                }
+                addNotification('Payment confirmed. Parcel will be dispatched soon.', tracking);
+                // Also notify sender (simulated)
+                // In real app, the backend would push to sender. Here we use setInterval in sender step to poll.
+                document.getElementById('receiverPaymentSection').style.display = 'none';
+                startReceiverTimeline(parcel);
+            }, 2000);
+        });
+        document.getElementById('recBankPayBtn').addEventListener('click', () => {
+            document.getElementById('recPaymentConf').style.display = 'block';
+            document.getElementById('recPaymentConf').textContent = '✅ Bank transfer confirmed.';
+            const tracking = document.getElementById('receiverTrackingInput').value.trim();
+            let parcel = JSON.parse(localStorage.getItem('parcel_' + tracking));
+            if (parcel) {
+                parcel.paid = true;
+                localStorage.setItem('parcel_' + tracking, JSON.stringify(parcel));
+            }
+            addNotification('Payment confirmed. Parcel will be dispatched soon.', tracking);
+            document.getElementById('receiverPaymentSection').style.display = 'none';
+            startReceiverTimeline(parcel);
+        });
+
+        // Polling to update sender step when payment received (if sender is on step 3)
+        setInterval(() => {
+            if (currentStep === 3 && generatedTracking) {
+                updateSendButtonStatus();
+            }
+        }, 1000);
+
+        // Hash routing
+        (function() {
+            const hash = location.hash;
+            const params = new URLSearchParams(location.search);
+            if (hash === '#receiver') {
+                const tracking = params.get('tracking') || '';
+                switchToReceiver(tracking);
+            } else {
+                switchToMain();
+            }
+        })();
+
+        window.addEventListener('hashchange', () => {
+            const hash = location.hash;
+            const params = new URLSearchParams(location.search);
+            if (hash === '#receiver') {
+                const tracking = params.get('tracking') || '';
+                switchToReceiver(tracking);
+            } else {
+                switchToMain();
+            }
+        });
+    </script>
+</body>
+</html> 
